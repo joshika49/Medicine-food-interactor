@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drug & Food Interaction Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="homePage" class="page-container">
+        <div class="menu-card">
+            <h1>Medicine-Food Interactor</h1>
+            <p class="subtitle">Your pocket guide for medication and dietary safety.</p>
+            
+            <button class="cta-button" onclick="switchPage('searchPage')">
+                <i class="fas fa-search"></i> Start Food/Drug Check
+            </button>
+            
+            <button class="cta-button secondary-cta-button" onclick="switchPage('multiDrugPage')">
+                <i class="fas fa-pills"></i> Multi-Drug Interaction Checker
+            </button>
+
+            <button class="cta-button secondary-cta-button" onclick="switchPage('historyPage')">
+                <i class="fas fa-history"></i> View Lookup History
+            </button>
+            
+            <div class="menu-features">
+                <h2>Key Features</h2>
+                <ul>
+                    <li><i class="fas fa-exclamation-triangle" style="color: var(--danger-color);"></i> **NEW:** Critical Emergency Alerts</li>
+                    <li><i class="fas fa-calculator" style="color: var(--vibrant-primary);"></i> Multi-Drug-Drug Interaction (DDI) Check</li>
+                    <li><i class="fas fa-clipboard-list" style="color: var(--minor-color);"></i> Actionable Advice for Minor to Critical Risks</li>
+                    <li><i class="fas fa-microphone" style="color: var(--accent-color);"></i> Voice Search Capability</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="searchPage" class="page-container hidden">
+        <div class="container">
+            <button class="back-button" onclick="switchPage('homePage')"><i class="fas fa-arrow-left"></i> Back to Menu</button>
+            
+            <h2>Check Drug-Food Interaction</h2>
+
+            <div class="lookup-controls">
+                
+                <div class="input-group">
+                    <input type="text" id="medicineInput" placeholder="Enter Medicine Name (e.g., Warfarin)">
+                    <button class="voice-button" id="medVoiceButton" onclick="startVoiceSearch('medicineInput', 'medVoiceButton')">🎙️</button>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="foodInput" placeholder="Enter Food/Group (e.g., Leafy Greens)">
+                    <button class="voice-button" id="foodVoiceButton" onclick="startVoiceSearch('foodInput', 'foodVoiceButton')">🎙️</button>
+                </div>
+
+                <button class="lookup-button find-button" onclick="performLookup()">
+                    <i class="fas fa-search"></i> Find Interaction
+                </button>
+                
+                <label for="cameraUpload" class="lookup-button camera-button">
+                    <i class="fas fa-camera"></i> Capture Tablet Photo (Prototype)
+                </label>
+                <input type="file" id="cameraUpload" accept="image/*" capture="environment" onchange="handleImageUpload(event)" style="display: none;">
+                
+            </div>
+
+            <div id="resultDisplayArea" class="hidden">
+                <div id="interactionCard">
+                    </div>
+                <div id="noMatchMessage" class="no-match-card hidden">
+                    <strong>No specific critical or moderate interaction found.</strong> Always consult your doctor or pharmacist before combining medication with new foods.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div id="multiDrugPage" class="page-container hidden">
+        <div class="container">
+            <button class="back-button" onclick="switchPage('homePage')"><i class="fas fa-arrow-left"></i> Back to Menu</button>
+            
+            <h2>Multi-Drug Interaction Checker (DDI)</h2>
+            <p class="subtitle" style="margin-bottom: 25px;">Check interactions between up to three different medicines.</p>
+
+            <div class="lookup-controls multi-drug-controls">
+                
+                <input type="text" id="drugInput1" placeholder="Medicine 1 (e.g., Warfarin)">
+                <input type="text" id="drugInput2" placeholder="Medicine 2 (e.g., Aspirin)">
+                <input type="text" id="drugInput3" placeholder="Medicine 3 (Optional)">
+
+                <button class="lookup-button find-button multi-drug-button" onclick="checkDrugInteraction()">
+                    <i class="fas fa-cogs"></i> Check Drug Combination
+                </button>
+            </div>
+
+            <div id="multiDrugResultArea" class="hidden">
+                <div id="multiDrugResultCard">
+                    </div>
+                <div id="multiDrugNoMatch" class="no-match-card hidden">
+                    Please enter at least two medicine names to perform a check.
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="historyPage" class="page-container hidden">
+        <div class="container">
+            <button class="back-button" onclick="switchPage('homePage')"><i class="fas fa-arrow-left"></i> Back to Menu</button>
+            
+            <h2>Interaction History</h2>
+            <p class="subtitle" style="margin-bottom: 25px;">Your 10 most recent lookups.</p>
+            
+            <div id="historyList">
+                </div>
+            
+            <div id="emptyHistoryMessage" class="no-match-card hidden">
+                Your interaction history is currently empty. Start a new check!
+            </div>
+            
+            <button class="cta-button secondary-cta-button" style="max-width: 300px; margin-top: 30px;" onclick="clearHistory()">
+                <i class="fas fa-trash-alt"></i> Clear History
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
